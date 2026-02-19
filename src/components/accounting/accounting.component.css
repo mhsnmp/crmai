@@ -1,0 +1,8 @@
+
+.kpi-card { @apply p-4 rounded-xl text-center; }
+.kpi-title { @apply text-sm font-medium; }
+.kpi-value { @apply text-2xl font-bold mt-1 font-mono; }
+.report-card { @apply bg-white dark:bg-gray-800 p-6 rounded-xl shadow-md; }
+.report-title { @apply text-lg font-bold text-gray-800 dark:text-gray-200 mb-4 pb-2 border-b border-gray-200 dark:border-gray-700; }
+.report-empty { @apply text-center text-gray-500 py-8; }
+.form-input { @apply bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:border-primary block w-full p-2 dark:bg-gray-700 dark:border-gray-600 dark:text-white ring-primary-focus; }

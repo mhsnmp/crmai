@@ -1,0 +1,62 @@
+
+<div class="p-4 sm:p-6 md:p-8 space-y-6">
+  <!-- Header -->
+  <header>
+    <h1 class="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white">تنظیمات سرنخ</h1>
+    <p class="text-gray-500 dark:text-gray-400 mt-1">ستون‌های کانبان و قوانین امتیازدهی سرنخ‌ها را مدیریت کنید.</p>
+  </header>
+
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+    <!-- Kanban Columns Management -->
+    <div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-md space-y-4">
+      <h2 class="text-xl font-bold text-gray-800 dark:text-gray-200">ستون‌های قیف فروش (Kanban)</h2>
+      <ul class="space-y-2">
+        @for(status of kanbanStatuses(); track status.id) {
+          <li class="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-700/50 rounded-lg">
+            <div class="flex items-center gap-3">
+              <span class="w-4 h-4 rounded-full" [style.background-color]="status.color"></span>
+              <span class="font-medium text-gray-800 dark:text-gray-200">{{ status.name }}</span>
+               @if(status.isTerminal) {
+                 <span class="text-xs bg-gray-200 dark:bg-gray-600 px-2 py-0.5 rounded-full">مرحله نهایی</span>
+               }
+            </div>
+            @if(status.name !== 'New' && status.name !== 'Converted' && status.name !== 'Lost' && status.name !== 'Qualified') {
+              <button (click)="removeStatus(status.id)" class="text-red-500 hover:text-red-700">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd" /></svg>
+              </button>
+            }
+          </li>
+        }
+      </ul>
+      <form [formGroup]="newStatusForm" (ngSubmit)="addStatus()" class="pt-4 border-t dark:border-gray-700 flex gap-2">
+        <input type="text" formControlName="name" placeholder="نام ستون جدید..." class="flex-grow bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:border-primary block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white ring-primary-focus">
+        <button type="submit" [disabled]="newStatusForm.invalid" class="px-4 py-2 text-sm font-medium text-white bg-primary rounded-lg hover:bg-primary-hover disabled:opacity-50">افزودن</button>
+      </form>
+    </div>
+
+    <!-- Lead Scoring Rules -->
+    <div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-md space-y-4">
+       <h2 class="text-xl font-bold text-gray-800 dark:text-gray-200">قوانین امتیازدهی (Lead Scoring)</h2>
+        <ul class="space-y-2">
+        @for(rule of scoringRules(); track rule.id) {
+          <li class="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-700/50 rounded-lg">
+             <span class="font-medium text-gray-800 dark:text-gray-200">{{ rule.description }}</span>
+             <div class="flex items-center gap-4">
+                <span class="font-bold text-lg text-primary dark:text-blue-400">{{ rule.points }}</span>
+                 <button (click)="removeRule(rule.id)" class="text-red-500 hover:text-red-700">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd" /></svg>
+                </button>
+             </div>
+          </li>
+        }
+      </ul>
+       <form [formGroup]="newRuleForm" (ngSubmit)="addRule()" class="pt-4 border-t dark:border-gray-700 space-y-3">
+         <input type="text" formControlName="description" placeholder="شرح قانون جدید..." class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:border-primary block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white ring-primary-focus">
+         <div class="flex gap-2">
+            <input type="number" formControlName="points" placeholder="امتیاز" class="w-32 bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:border-primary block p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white ring-primary-focus">
+            <button type="submit" [disabled]="newRuleForm.invalid" class="flex-grow px-4 py-2 text-sm font-medium text-white bg-primary rounded-lg hover:bg-primary-hover disabled:opacity-50">افزودن قانون</button>
+         </div>
+      </form>
+    </div>
+  </div>
+</div>

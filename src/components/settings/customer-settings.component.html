@@ -1,0 +1,109 @@
+
+<div class="p-4 sm:p-6 md:p-8 space-y-6">
+  <!-- Header -->
+  <header>
+    <h1 class="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white">تنظیمات مسافران</h1>
+    <p class="text-gray-500 dark:text-gray-400 mt-1">مدال‌های وفاداری، فیلدهای اجباری و تب‌های پروفایل را مدیریت کنید.</p>
+  </header>
+
+  <div class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-8 items-start">
+    
+    <!-- Loyalty Badges Management -->
+    <div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-md space-y-4">
+      <h2 class="text-xl font-bold text-gray-800 dark:text-gray-200">مدال‌های وفاداری (Loyalty Badges)</h2>
+      <ul class="space-y-2">
+        @for(badge of loyaltyBadges(); track badge.id) {
+          <li class="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-700/50 rounded-lg">
+            <div class="flex flex-col items-start gap-1">
+              <div class="flex items-center gap-3">
+                 <span class="w-4 h-4 rounded-full" [style.background-color]="badge.color"></span>
+                 <span class="font-medium text-gray-800 dark:text-gray-200">{{ badge.name }}</span>
+              </div>
+              <span class="text-xs bg-gray-200 dark:bg-gray-600 px-2 py-0.5 rounded-full mr-7">{{ conditionTypeLabels[badge.conditionType] }}: {{ badge.conditionValue }}</span>
+            </div>
+            <button (click)="removeLoyaltyBadge(badge.id)" class="text-red-500 hover:text-red-700 flex-shrink-0">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd" /></svg>
+            </button>
+          </li>
+        }
+      </ul>
+      <form [formGroup]="newBadgeForm" (ngSubmit)="addLoyaltyBadge()" class="pt-4 border-t dark:border-gray-700 space-y-3">
+         <input type="text" formControlName="name" placeholder="نام مدال جدید..." class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:border-primary block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white ring-primary-focus">
+         <div class="grid grid-cols-2 gap-2">
+            <div>
+                <label for="conditionType" class="text-xs text-gray-500">شرط</label>
+                <select id="conditionType" formControlName="conditionType" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:border-primary block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:text-white ring-primary-focus">
+                   @for(item of conditionTypeLabels | keyvalue; track item.key) {
+                      <option [value]="item.key">{{item.value}}</option>
+                   }
+                </select>
+            </div>
+             <div>
+                <label for="conditionValue" class="text-xs text-gray-500">مقدار</label>
+                <input id="conditionValue" type="number" formControlName="conditionValue" placeholder="مقدار" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:border-primary block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white ring-primary-focus">
+            </div>
+         </div>
+         <div class="flex gap-2">
+            <select formControlName="color" class="w-32 bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:border-primary block p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:text-white ring-primary-focus">
+                <option value="indigo">نیلی</option>
+                <option value="blue">آبی</option>
+                <option value="green">سبز</option>
+                <option value="red">قرمز</option>
+                <option value="purple">بنفش</option>
+                <option value="pink">صورتی</option>
+                 <option value="yellow">زرد</option>
+                 <option value="orange">نارنجی</option>
+                 <option value="gray">خاکستری</option>
+            </select>
+            <button type="submit" [disabled]="newBadgeForm.invalid" class="flex-grow px-4 py-2 text-sm font-medium text-white bg-primary rounded-lg hover:bg-primary-hover disabled:opacity-50">افزودن مدال</button>
+         </div>
+      </form>
+    </div>
+
+    <!-- Mandatory Fields -->
+    <div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-md space-y-4">
+       <h2 class="text-xl font-bold text-gray-800 dark:text-gray-200">فیلدهای اجباری فرم</h2>
+        <ul class="space-y-3">
+          @for(field of formFields(); track field.fieldId) {
+            <li class="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-700/50 rounded-lg">
+              <span class="font-medium text-gray-800 dark:text-gray-200">{{ field.label }}</span>
+              <label class="relative inline-flex items-center cursor-pointer">
+                <input type="checkbox" [checked]="field.isRequired" (change)="toggleFieldRequired(field.fieldId, $event)" class="sr-only peer">
+                <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 dark:peer-focus:ring-blue-800 rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-primary"></div>
+                <span class="ml-3 mr-3 text-sm font-medium text-gray-900 dark:text-gray-300">{{ field.isRequired ? 'اجباری' : 'اختیاری' }}</span>
+              </label>
+            </li>
+          }
+        </ul>
+    </div>
+    
+    <!-- Profile Tabs Configuration -->
+    <div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-md space-y-4">
+       <h2 class="text-xl font-bold text-gray-800 dark:text-gray-200">تب‌های پروفایل مسافر</h2>
+       <p class="text-sm text-gray-500 dark:text-gray-400">برای تغییر ترتیب، تب‌ها را بکشید و رها کنید.</p>
+        <ul class="space-y-3">
+          @for(tab of profileTabs(); track tab.tabId) {
+            <li 
+              class="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-700/50 rounded-lg cursor-grab transition-opacity"
+              [draggable]="true"
+              (dragstart)="onDragStart(tab.tabId)"
+              (dragend)="onDragEnd()"
+              (drop)="onDrop(tab)"
+              (dragover)="onDragOver($event)"
+              [class.opacity-50]="draggedTabId() === tab.tabId"
+            >
+              <div class="flex items-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" /></svg>
+                <span class="font-medium text-gray-800 dark:text-gray-200">{{ tab.label }}</span>
+              </div>
+              <label class="relative inline-flex items-center cursor-pointer">
+                <input type="checkbox" [checked]="tab.isVisible" (change)="toggleTabVisibility(tab.tabId, $event)" class="sr-only peer">
+                <div class="w-11 h-6 bg-gray-200 rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+              </label>
+            </li>
+          }
+        </ul>
+    </div>
+
+  </div>
+</div>

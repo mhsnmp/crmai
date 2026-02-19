@@ -1,0 +1,67 @@
+
+<div class="fixed inset-0 bg-black bg-opacity-60 z-50 flex items-center justify-center animate-fade-in" (click)="closeModal()">
+  <div (click)="$event.stopPropagation()" class="bg-white dark:bg-gray-800 rounded-xl shadow-2xl w-full max-w-xl mx-4 my-8 transform animate-scale-in overflow-hidden">
+    <div class="p-6 border-b border-gray-200 dark:border-gray-700 flex justify-between items-center">
+      <h2 class="text-xl font-bold text-gray-900 dark:text-white">ایجاد ارجاع جدید</h2>
+      <button (click)="closeModal()" class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 transition">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+      </button>
+    </div>
+
+    <form [formGroup]="referralForm" (ngSubmit)="onSubmit()" class="p-6 space-y-4">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label for="toUser" class="block mb-2 text-sm font-medium">ارجاع به <span class="text-red-500">*</span></label>
+          <select id="toUser" formControlName="toUser" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:border-primary block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:text-white ring-primary-focus">
+            <option value="" disabled>انتخاب همکار...</option>
+            @for(user of allUsers(); track user.name) {
+              @if (user.name !== currentUser().name) {
+                <option [value]="user.name">{{user.name}}</option>
+              }
+            }
+          </select>
+        </div>
+        <div>
+          <label for="type" class="block mb-2 text-sm font-medium">نوع ارجاع <span class="text-red-500">*</span></label>
+          <select id="type" formControlName="type" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:border-primary block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:text-white ring-primary-focus">
+            <option value="Task">وظیفه (Task)</option>
+            <option value="Customer">مسافر (Customer)</option>
+            <option value="Trip">تور (Trip)</option>
+          </select>
+        </div>
+      </div>
+      
+      <div class="relative">
+        <label for="subject" class="block mb-2 text-sm font-medium">موضوع <span class="text-red-500">*</span></label>
+        <input 
+            type="text" 
+            id="subject" 
+            formControlName="subject"
+            (input)="onSubjectInput($event)"
+            autocomplete="off"
+            [placeholder]="referralForm.get('type')?.value === 'Task' ? 'عنوان وظیفه را وارد کنید' : 'جستجو کنید...'"
+            class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:border-primary block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white ring-primary-focus">
+
+        @if(searchResults().length > 0 && referralForm.get('type')?.value !== 'Task') {
+            <div class="absolute z-10 w-full mt-1 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-md shadow-lg max-h-40 overflow-y-auto">
+                @for(item of searchResults(); track item.id) {
+                    <button type="button" (click)="selectItem(item)" class="w-full text-right px-4 py-2 text-sm text-gray-800 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-600">
+                      {{ item.name || item.tripName }}
+                    </button>
+                }
+            </div>
+        }
+      </div>
+
+      <div>
+        <label for="initialNote" class="block mb-2 text-sm font-medium">یادداشت اولیه <span class="text-red-500">*</span></label>
+        <textarea id="initialNote" formControlName="initialNote" rows="3" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:border-primary block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white ring-primary-focus"></textarea>
+      </div>
+
+      <div class="pt-4 flex justify-end gap-3">
+        <button type="button" (click)="closeModal()" class="px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-100 dark:bg-gray-800 dark:text-gray-300 dark:border-gray-600 dark:hover:bg-gray-700">انصراف</button>
+        <button type="submit" [disabled]="referralForm.invalid" class="px-4 py-2 text-sm font-medium text-white bg-primary rounded-lg hover:bg-primary-hover disabled:opacity-50">ثبت ارجاع</button>
+      </div>
+    </form>
+  </div>
+</div>

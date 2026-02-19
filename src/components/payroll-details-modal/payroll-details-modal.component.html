@@ -1,0 +1,65 @@
+
+<div class="fixed inset-0 bg-black bg-opacity-60 z-50 flex items-center justify-center animate-fade-in" (click)="closeModal()">
+  <div (click)="$event.stopPropagation()" class="bg-white dark:bg-gray-800 rounded-xl shadow-2xl w-full max-w-6xl mx-4 my-8 transform animate-scale-in flex flex-col h-[90vh]">
+    <!-- Header -->
+    <div class="p-6 border-b border-gray-200 dark:border-gray-700 flex-shrink-0">
+      <div class="flex justify-between items-start">
+        <div>
+          <h2 class="text-xl font-bold text-gray-900 dark:text-white">جزئیات حقوق و دستمزد</h2>
+          <p class="text-sm text-gray-500 dark:text-gray-400">دوره: {{ payrollRun().period }}</p>
+        </div>
+        <button (click)="closeModal()" class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 transition">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Table -->
+    <div class="flex-grow overflow-auto p-2">
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm text-right">
+          <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400 sticky top-0">
+            <tr>
+              <th rowspan="2" class="px-4 py-3 border-l dark:border-gray-600">نام کارمند</th>
+              <th rowspan="2" class="px-4 py-3 border-l dark:border-gray-600">حقوق پایه</th>
+              <th colspan="3" class="px-4 py-3 border-b border-l dark:border-gray-600">مزایا</th>
+              <th rowspan="2" class="px-4 py-3 border-l dark:border-gray-600 bg-blue-50 dark:bg-blue-900/50">جمع ناخالص</th>
+              <th colspan="2" class="px-4 py-3 border-b border-l dark:border-gray-600">کسورات</th>
+              <th rowspan="2" class="px-4 py-3 border-l dark:border-gray-600 bg-red-50 dark:bg-red-900/50">جمع کسورات</th>
+              <th rowspan="2" class="px-4 py-3 bg-green-50 dark:bg-green-900/50">خالص پرداختی</th>
+            </tr>
+            <tr>
+              <th class="px-4 py-2 font-medium border-l dark:border-gray-600">حق مسکن</th>
+              <th class="px-4 py-2 font-medium border-l dark:border-gray-600">بن خواروبار</th>
+              <th class="px-4 py-2 font-medium border-l dark:border-gray-600">حق اولاد</th>
+              <th class="px-4 py-2 font-medium border-l dark:border-gray-600">بیمه</th>
+              <th class="px-4 py-2 font-medium border-l dark:border-gray-600">مالیات</th>
+            </tr>
+          </thead>
+          <tbody class="font-mono">
+            @for(record of payrollRun().records; track record.employeeId) {
+              <tr class="bg-white border-b dark:bg-gray-800 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-600">
+                <td class="px-4 py-3 font-sans font-medium whitespace-nowrap border-l dark:border-gray-600">{{record.employeeName}}</td>
+                <td class="px-4 py-3 border-l dark:border-gray-600">{{record.baseSalary.toLocaleString()}}</td>
+                <td class="px-4 py-3 border-l dark:border-gray-600">{{record.housingAllowance.toLocaleString()}}</td>
+                <td class="px-4 py-3 border-l dark:border-gray-600">{{record.foodAllowance.toLocaleString()}}</td>
+                <td class="px-4 py-3 border-l dark:border-gray-600">{{record.childAllowance.toLocaleString()}}</td>
+                <td class="px-4 py-3 font-semibold bg-blue-50 dark:bg-blue-900/50 border-l dark:border-gray-600">{{record.grossSalary.toLocaleString()}}</td>
+                <td class="px-4 py-3 border-l dark:border-gray-600">{{record.socialSecurity.toLocaleString()}}</td>
+                <td class="px-4 py-3 border-l dark:border-gray-600">{{record.incomeTax.toLocaleString()}}</td>
+                <td class="px-4 py-3 font-semibold bg-red-50 dark:bg-red-900/50 border-l dark:border-gray-600">{{(record.socialSecurity + record.incomeTax).toLocaleString()}}</td>
+                <td class="px-4 py-3 font-bold text-green-700 dark:text-green-300 bg-green-50 dark:bg-green-900/50">{{record.netSalary.toLocaleString()}}</td>
+              </tr>
+            }
+          </tbody>
+           <tfoot class="text-sm font-bold bg-gray-100 dark:bg-gray-900 sticky bottom-0">
+             <tr>
+                <td class="px-4 py-3 text-left" colspan="9">جمع کل پرداختی (خالص)</td>
+                <td class="px-4 py-3 text-green-800 dark:text-green-200">{{payrollRun().totalAmount.toLocaleString()}}</td>
+             </tr>
+           </tfoot>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

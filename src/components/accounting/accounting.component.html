@@ -1,0 +1,111 @@
+
+<div class="p-4 sm:p-6 md:p-8 space-y-6">
+  <!-- Header -->
+  <header>
+    <h1 class="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white">حسابداری</h1>
+    <p class="text-gray-500 dark:text-gray-400 mt-1">تراکنش‌های مالی آژانس را مدیریت و تحلیل کنید.</p>
+  </header>
+  
+  <!-- Tabs -->
+  <div class="border-b border-gray-200 dark:border-gray-700">
+    <nav class="-mb-px flex space-x-6 space-x-reverse" aria-label="Tabs">
+      <button (click)="setTab('transactions')" [class]="activeTab() === 'transactions' ? 'border-primary text-primary' : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 dark:text-gray-400 dark:hover:text-gray-200'" class="whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm">
+        لیست تراکنش‌ها
+      </button>
+      <button (click)="setTab('reports')" [class]="activeTab() === 'reports' ? 'border-primary text-primary' : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 dark:text-gray-400 dark:hover:text-gray-200'" class="whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm">
+        گزارشات
+      </button>
+    </nav>
+  </div>
+
+  <!-- Tab Content -->
+  <div>
+    @switch (activeTab()) {
+      @case ('transactions') {
+        <div class="bg-white dark:bg-gray-800 p-4 sm:p-6 rounded-xl shadow-md space-y-4">
+          <div class="flex justify-end">
+             <button (click)="isModalOpen.set(true)" class="bg-primary text-white px-4 py-2 rounded-lg shadow hover:bg-primary-hover transition duration-200 flex items-center gap-2 justify-center">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 5a1 1 0 011 1v3h3a1 1 0 110 2h-3v3a1 1 0 11-2 0v-3H6a1 1 0 110-2h3V6a1 1 0 011-1z" clip-rule="evenodd" /></svg>
+                <span>افزودن تراکنش جدید</span>
+            </button>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm text-right">
+              <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400">
+                <tr>
+                  <th class="px-6 py-3">تاریخ</th>
+                  <th class="px-6 py-3">شرح</th>
+                  <th class="px-6 py-3">دسته‌بندی</th>
+                  <th class="px-6 py-3">نوع</th>
+                  <th class="px-6 py-3">مبلغ (ریال)</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for(t of transactions(); track t.id) {
+                  <tr class="bg-white border-b dark:bg-gray-800 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-600">
+                    <td class="px-6 py-4 font-mono">{{ t.date }}</td>
+                    <td class="px-6 py-4 font-medium text-gray-900 dark:text-white">{{ t.description }}</td>
+                    <td class="px-6 py-4 text-gray-500">{{ t.category }}</td>
+                    <td class="px-6 py-4">
+                        <span [class]="t.type === 'Deposit' ? 'text-green-600 dark:text-green-400' : 'text-red-600 dark:text-red-400'" class="font-semibold">{{ t.type === 'Deposit' ? 'واریز' : 'برداشت' }}</span>
+                    </td>
+                    <td class="px-6 py-4 font-mono font-semibold" [class]="t.type === 'Deposit' ? 'text-green-600' : 'text-red-600'">
+                       {{ (t.type === 'Withdrawal' ? '-' : '') + t.amount.toLocaleString() }}
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        </div>
+      }
+      @case ('reports') {
+        @let data = reportData();
+        <div class="space-y-6">
+           <div class="bg-white dark:bg-gray-800 p-4 rounded-xl shadow-md flex flex-wrap items-center gap-4">
+               <h3 class="font-semibold">بازه زمانی گزارش:</h3>
+                <div class="flex items-center gap-2">
+                  <label for="startDate" class="text-sm">از</label>
+                  <input type="date" id="startDate" [(ngModel)]="startDate" class="form-input">
+                </div>
+                 <div class="flex items-center gap-2">
+                  <label for="endDate" class="text-sm">تا</label>
+                  <input type="date" id="endDate" [(ngModel)]="endDate" class="form-input">
+                </div>
+           </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div class="kpi-card bg-green-50 dark:bg-green-900/50"><p class="kpi-title text-green-700 dark:text-green-300">جمع درآمد</p><p class="kpi-value text-green-800 dark:text-green-200">{{ data.totalIncome.toLocaleString() }}</p></div>
+              <div class="kpi-card bg-red-50 dark:bg-red-900/50"><p class="kpi-title text-red-700 dark:text-red-300">جمع هزینه‌ها</p><p class="kpi-value text-red-800 dark:text-red-200">{{ data.totalExpense.toLocaleString() }}</p></div>
+              <div class="kpi-card" [class]="data.netProfit >= 0 ? 'bg-blue-50 dark:bg-blue-900/50' : 'bg-orange-50 dark:bg-orange-900/50'">
+                  <p class="kpi-title" [class]="data.netProfit >= 0 ? 'text-blue-700 dark:text-blue-300' : 'text-orange-700 dark:text-orange-300'">سود / زیان خالص</p>
+                  <p class="kpi-value" [class]="data.netProfit >= 0 ? 'text-blue-800 dark:text-blue-200' : 'text-orange-800 dark:text-orange-200'">{{ data.netProfit.toLocaleString() }}</p>
+              </div>
+          </div>
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="report-card">
+              <h3 class="report-title">درآمدها بر اساس دسته‌بندی</h3>
+              <div #incomeChart class="h-[300px]"></div>
+               @if(data.incomeByCategory.length === 0) {
+                 <p class="report-empty">درآمدی در این بازه زمانی ثبت نشده است.</p>
+               }
+            </div>
+            <div class="report-card">
+              <h3 class="report-title">هزینه‌ها بر اساس دسته‌بندی</h3>
+              <div #expenseChart class="h-[300px]"></div>
+               @if(data.expenseByCategory.length === 0) {
+                 <p class="report-empty">هزینه‌ای در این بازه زمانی ثبت نشده است.</p>
+               }
+            </div>
+          </div>
+        </div>
+      }
+    }
+  </div>
+</div>
+
+@if (isModalOpen()) {
+  <app-add-transaction-modal 
+    (close)="isModalOpen.set(false)"
+    (transactionAdded)="handleTransactionAdded()"
+  />
+}

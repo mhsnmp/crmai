@@ -1,0 +1,24 @@
+
+/* Custom scrollbar for Kanban columns */
+.overflow-y-auto::-webkit-scrollbar {
+  width: 6px;
+}
+
+.overflow-y-auto::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.overflow-y-auto::-webkit-scrollbar-thumb {
+  background-color: #cbd5e1; /* cool-gray-300 */
+  border-radius: 20px;
+}
+
+.dark .overflow-y-auto::-webkit-scrollbar-thumb {
+   background-color: #4b5563; /* gray-600 */
+}
+
+/* Styles for drag and drop visual feedback */
+.drag-over {
+  background-color: rgba(96, 165, 250, 0.2); /* bg-blue-400 with opacity */
+  border: 2px dashed #60a5fa; /* border-blue-400 */
+}

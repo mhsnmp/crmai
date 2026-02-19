@@ -1,0 +1,75 @@
+
+<div class="fixed inset-0 bg-black bg-opacity-60 z-50 flex items-center justify-center animate-fade-in" (click)="closeModal()">
+  <div (click)="$event.stopPropagation()" class="bg-white dark:bg-gray-800 rounded-xl shadow-2xl w-full max-w-2xl mx-4 my-8 transform animate-scale-in flex flex-col h-[80vh]">
+    <div class="p-6 border-b border-gray-200 dark:border-gray-700 flex-shrink-0">
+      <div class="flex justify-between items-start">
+        <div>
+          <h2 class="text-xl font-bold text-gray-900 dark:text-white">{{ referral().subject }}</h2>
+          <p class="text-sm text-gray-500 dark:text-gray-400">ارجاع از {{ referral().fromUser }} به {{ referral().toUser }}</p>
+        </div>
+        <button (click)="closeModal()" class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 transition">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+        </button>
+      </div>
+      @if (referral().toUser === currentUser().name && (referral().status === 'Pending' || referral().status === 'In Progress')) {
+        <div class="mt-4 flex items-center gap-2">
+            <span class="text-sm font-medium">تغییر وضعیت:</span>
+            @if (referral().status === 'Pending') {
+                <button (click)="updateStatus('In Progress')" class="px-3 py-1 text-sm font-medium text-white bg-blue-500 rounded-lg hover:bg-blue-600">شروع انجام</button>
+            }
+            @if (referral().status === 'In Progress') {
+                 <button (click)="updateStatus('Completed')" class="px-3 py-1 text-sm font-medium text-white bg-green-500 rounded-lg hover:bg-green-600">تکمیل شد</button>
+            }
+            <button (click)="updateStatus('Rejected')" class="px-3 py-1 text-sm font-medium text-white bg-red-500 rounded-lg hover:bg-red-600">رد کردن</button>
+        </div>
+      }
+    </div>
+
+    <div class="flex-grow overflow-y-auto p-6 space-y-6">
+      <!-- Notes -->
+      <div>
+        <h3 class="font-bold mb-3">یادداشت‌ها</h3>
+        <div class="space-y-3">
+            <div class="p-3 bg-gray-100 dark:bg-gray-900 rounded-lg">
+                <p class="text-sm">{{referral().initialNote}}</p>
+                <p class="text-xs text-gray-400 mt-2 text-left">{{referral().fromUser}} - {{referral().date}}</p>
+            </div>
+          @for(note of referral().notes; track note.id) {
+            <div class="p-3 bg-gray-100 dark:bg-gray-900 rounded-lg">
+              <p class="text-sm">{{note.content}}</p>
+              <p class="text-xs text-gray-400 mt-2 text-left">{{note.author}} - {{note.date}}</p>
+            </div>
+          }
+          <div class="pt-2">
+            <textarea [(ngModel)]="newNote" rows="2" placeholder="افزودن یادداشت جدید..." class="w-full bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:border-primary p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:text-white ring-primary-focus"></textarea>
+            <button (click)="addNote()" [disabled]="!newNote()" class="mt-2 w-full sm:w-auto float-left px-4 py-2 text-sm font-medium text-white bg-primary rounded-lg hover:bg-primary-hover disabled:opacity-50">ثبت یادداشت</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Attachments -->
+      <div class="pt-4">
+        <h3 class="font-bold mb-3">پیوست‌ها</h3>
+        <ul class="space-y-2">
+          @for(file of referral().attachments; track file.id) {
+            <li class="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-700/50 rounded-lg">
+                <div class="flex items-center gap-3">
+                     <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-400" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4zm2 6a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1zm1 3a1 1 0 100 2h6a1 1 0 100-2H7z" clip-rule="evenodd" /></svg>
+                     <div>
+                        <p class="text-sm font-medium">{{file.fileName}}</p>
+                        <p class="text-xs text-gray-400">توسط {{file.uploadedBy}} در {{file.uploadDate}}</p>
+                     </div>
+                </div>
+                 <a [href]="file.url" class="text-primary hover:underline font-medium text-sm">دانلود</a>
+            </li>
+          } @empty {
+            <p class="text-center text-xs text-gray-500 py-3">هیچ فایلی پیوست نشده است.</p>
+          }
+        </ul>
+        <button (click)="addAttachment()" class="mt-3 w-full border-2 border-dashed border-gray-300 dark:border-gray-600 hover:border-primary dark:hover:border-blue-500 text-gray-500 hover:text-primary dark:hover:text-blue-400 rounded-lg p-3 text-sm transition-colors">
+            + افزودن پیوست (شبیه‌سازی)
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

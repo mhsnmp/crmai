@@ -1,0 +1,42 @@
+
+<div class="fixed inset-0 bg-black bg-opacity-60 z-40 flex items-center justify-center animate-fade-in" (click)="closeModal()">
+  <div (click)="$event.stopPropagation()" class="bg-white dark:bg-gray-800 rounded-xl shadow-2xl w-full max-w-lg mx-4 my-8 transform animate-scale-in overflow-hidden">
+    <!-- Modal Header -->
+    <div class="p-6 border-b border-gray-200 dark:border-gray-700 flex justify-between items-center">
+      <h2 class="text-xl font-bold text-gray-900 dark:text-white">افزودن تماس / یادداشت</h2>
+      <button (click)="closeModal()" class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 transition">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+      </button>
+    </div>
+
+    <!-- Form -->
+    <form [formGroup]="contactForm" (ngSubmit)="onSubmit()" class="p-6 space-y-4">
+        <!-- Type -->
+        <div>
+          <label for="type" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">نوع تماس</label>
+          <select id="type" formControlName="type" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:border-primary block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white ring-primary-focus">
+            <option value="Call">تماس تلفنی (Call)</option>
+            <option value="Email">ایمیل (Email)</option>
+            <option value="Meeting">جلسه (Meeting)</option>
+            <option value="Note">یادداشت (Note)</option>
+          </select>
+        </div>
+
+        <!-- Summary -->
+        <div>
+            <label for="summary" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">خلاصه <span class="text-red-500">*</span></label>
+            <textarea id="summary" formControlName="summary" rows="4" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:border-primary block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white ring-primary-focus" required></textarea>
+        </div>
+        
+        <!-- Actions -->
+        <div class="pt-4 flex justify-end gap-3">
+          <button type="button" (click)="closeModal()" class="px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-100 dark:bg-gray-800 dark:text-gray-300 dark:border-gray-600 dark:hover:bg-gray-700">
+            انصراف
+          </button>
+          <button type="submit" [disabled]="contactForm.invalid" class="px-4 py-2 text-sm font-medium text-white bg-primary rounded-lg hover:bg-primary-hover disabled:opacity-50 disabled:cursor-not-allowed">
+            ذخیره
+          </button>
+        </div>
+    </form>
+  </div>
+</div>

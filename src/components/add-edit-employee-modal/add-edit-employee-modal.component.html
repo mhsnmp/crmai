@@ -1,0 +1,95 @@
+
+<div class="fixed inset-0 bg-black bg-opacity-60 z-50 flex items-center justify-center animate-fade-in" (click)="closeModal()">
+  <div (click)="$event.stopPropagation()" class="bg-white dark:bg-gray-800 rounded-xl shadow-2xl w-full max-w-2xl mx-4 my-8 transform animate-scale-in overflow-hidden">
+    <div class="p-6 border-b border-gray-200 dark:border-gray-700 flex justify-between items-center">
+      <h2 class="text-xl font-bold text-gray-900 dark:text-white">{{ modalTitle }}</h2>
+      <button (click)="closeModal()" class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 transition">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+      </button>
+    </div>
+
+    <form [formGroup]="employeeForm" (ngSubmit)="onSubmit()" class="p-6 space-y-4 max-h-[70vh] overflow-y-auto">
+      <h3 class="text-lg font-semibold border-b pb-2 dark:border-gray-600">اطلاعات پایه</h3>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label for="name" class="block mb-2 text-sm font-medium">نام کامل <span class="text-red-500">*</span></label>
+          <input type="text" id="name" formControlName="name" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:border-primary block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:text-white ring-primary-focus">
+        </div>
+        <div>
+          <label for="title" class="block mb-2 text-sm font-medium">عنوان شغلی <span class="text-red-500">*</span></label>
+          <input type="text" id="title" formControlName="title" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:border-primary block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:text-white ring-primary-focus">
+        </div>
+        <div>
+          <label for="department" class="block mb-2 text-sm font-medium">دپارتمان <span class="text-red-500">*</span></label>
+          <select id="department" formControlName="department" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:border-primary block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:text-white ring-primary-focus">
+            <option value="Sales">فروش</option>
+            <option value="Operations">عملیات</option>
+            <option value="Finance">مالی</option>
+            <option value="Management">مدیریت</option>
+          </select>
+        </div>
+        <div>
+          <label for="hireDate" class="block mb-2 text-sm font-medium">تاریخ استخدام <span class="text-red-500">*</span></label>
+          <input type="date" id="hireDate" formControlName="hireDate" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:border-primary block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:text-white ring-primary-focus">
+        </div>
+      </div>
+      
+      <div class="pt-4 space-y-4">
+         <h3 class="text-lg font-semibold border-b pb-2 dark:border-gray-600">اطلاعات حقوق و بانکی</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="salaryType" class="block mb-2 text-sm font-medium">نوع قرارداد <span class="text-red-500">*</span></label>
+              <select id="salaryType" formControlName="salaryType" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:border-primary block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:text-white ring-primary-focus">
+                <option value="Monthly">حقوق ماهانه</option>
+                <option value="Hourly">ساعتی</option>
+              </select>
+            </div>
+            <div class="flex items-end gap-2">
+                <div class="flex-grow">
+                  <label for="salaryAmount" class="block mb-2 text-sm font-medium">حقوق پایه <span class="text-red-500">*</span></label>
+                  <input type="number" id="salaryAmount" formControlName="salaryAmount" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:border-primary block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:text-white ring-primary-focus">
+                </div>
+                <div>
+                   <label for="currency" class="block mb-2 text-sm font-medium text-transparent">.</label>
+                   <select id="currency" formControlName="currency" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:border-primary block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:text-white ring-primary-focus">
+                     <option value="IRR">ریال</option>
+                     <option value="USD">دلار</option>
+                   </select>
+                </div>
+            </div>
+             <div>
+              <label for="childrenCount" class="block mb-2 text-sm font-medium">تعداد فرزندان <span class="text-red-500">*</span></label>
+              <input type="number" id="childrenCount" formControlName="childrenCount" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:border-primary block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:text-white ring-primary-focus">
+            </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+             <div>
+              <label for="bankName" class="block mb-2 text-sm font-medium">نام بانک</label>
+              <input type="text" id="bankName" formControlName="bankName" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:border-primary block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:text-white ring-primary-focus">
+            </div>
+             <div>
+              <label for="bankAccountNumber" class="block mb-2 text-sm font-medium">شماره حساب</label>
+              <input type="text" id="bankAccountNumber" formControlName="bankAccountNumber" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:border-primary block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:text-white ring-primary-focus">
+            </div>
+        </div>
+      </div>
+
+       <div class="pt-4">
+        <h3 class="text-lg font-semibold border-b pb-2 dark:border-gray-600">وضعیت</h3>
+        <div class="mt-4">
+            <label for="status" class="block mb-2 text-sm font-medium">وضعیت همکاری <span class="text-red-500">*</span></label>
+            <select id="status" formControlName="status" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:border-primary block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:text-white ring-primary-focus">
+              <option value="Active">فعال</option>
+              <option value="On Leave">در مرخصی</option>
+              <option value="Terminated">خاتمه همکاری</option>
+            </select>
+        </div>
+       </div>
+
+      <div class="pt-4 flex justify-end gap-3 border-t dark:border-gray-700">
+        <button type="button" (click)="closeModal()" class="px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-100 dark:bg-gray-800 dark:text-gray-300 dark:border-gray-600 dark:hover:bg-gray-700">انصراف</button>
+        <button type="submit" [disabled]="employeeForm.invalid" class="px-4 py-2 text-sm font-medium text-white bg-primary rounded-lg hover:bg-primary-hover disabled:opacity-50">ذخیره</button>
+      </div>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,195 @@
+
+<div class="p-4 sm:p-6 md:p-8 space-y-6">
+  <!-- Header -->
+  <header>
+    <h1 class="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white">گزارشات و آنالیز</h1>
+    <p class="text-gray-500 dark:text-gray-400 mt-1">عملکرد آژانس خود را در بخش‌های مختلف بررسی کنید.</p>
+  </header>
+
+  <!-- Tabs -->
+  <div class="border-b border-gray-200 dark:border-gray-700">
+    <nav class="-mb-px flex space-x-6 space-x-reverse" aria-label="Tabs">
+      <button (click)="setTab('sales')" [class]="activeTab() === 'sales' ? 'border-primary text-primary' : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 dark:text-gray-400 dark:hover:text-gray-200'" class="flex items-center gap-2 whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z" /></svg>
+        گزارش فروش
+      </button>
+      <button (click)="setTab('customers')" [class]="activeTab() === 'customers' ? 'border-primary text-primary' : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 dark:text-gray-400 dark:hover:text-gray-200'" class="flex items-center gap-2 whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm">
+         <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path d="M9 6a3 3 0 11-6 0 3 3 0 016 0zM17 6a3 3 0 11-6 0 3 3 0 016 0zM12.93 17c.046-.327.07-.66.07-1a6.97 6.97 0 00-1.5-4.33A5 5 0 0119 16v1h-6.07zM6 11a5 5 0 015 5v1H1v-1a5 5 0 015-5z" /></svg>
+        گزارش مسافران
+      </button>
+      <button (click)="setTab('leads')" [class]="activeTab() === 'leads' ? 'border-primary text-primary' : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 dark:text-gray-400 dark:hover:text-gray-200'" class="flex items-center gap-2 whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M12 7a1 1 0 110-2h5a1 1 0 011 1v5a1 1 0 11-2 0V8.414l-4.293 4.293a1 1 0 01-1.414 0L8 10.414l-4.293 4.293a1 1 0 01-1.414-1.414l5-5a1 1 0 011.414 0L11 10.586 14.586 7H12z" clip-rule="evenodd" /></svg>
+        گزارش سرنخ‌ها
+      </button>
+       <button (click)="setTab('feedback')" [class]="activeTab() === 'feedback' ? 'border-primary text-primary' : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 dark:text-gray-400 dark:hover:text-gray-200'" class="flex items-center gap-2 whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path d="M2 10.5a1.5 1.5 0 113 0v6a1.5 1.5 0 01-3 0v-6zM6 10.333v5.43a2 2 0 001.106 1.79l.05.025A4 4 0 008.943 18h5.416a2 2 0 001.962-1.608l1.2-6A2 2 0 0015.56 8H12V4a2 2 0 00-2-2 1 1 0 00-1 1v.667a4 4 0 01-.8 2.4L6.8 7.933a2 2 0 00-.2 1.4z" /></svg>
+        گزارش بازخوردها
+      </button>
+    </nav>
+  </div>
+  
+  <div class="report-content">
+    @switch (activeTab()) {
+      @case ('sales') {
+        @let data = salesReportData();
+        <div class="space-y-6">
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="kpi-card"><p class="kpi-title">درآمد کل (USD)</p><p class="kpi-value">${{ data.totalRevenueUSD.toLocaleString() }}</p></div>
+            <div class="kpi-card"><p class="kpi-title">سود کل (USD)</p><p class="kpi-value">${{ data.totalProfit.toLocaleString() }}</p></div>
+            <div class="kpi-card"><p class="kpi-title">تعداد تورهای فروخته شده</p><p class="kpi-value">{{ data.totalTrips }}</p></div>
+            <div class="kpi-card"><p class="kpi-title">میانگین درآمد هر تور</p><p class="kpi-value">${{ data.avgRevenuePerTrip.toFixed(0) }}</p></div>
+          </div>
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="report-card">
+              <h3 class="report-title">۵ تور پرسود برتر</h3>
+              <ul class="space-y-2">
+                @for(item of data.topProfitTrips; track item.trip.id){
+                  <li class="flex justify-between items-center text-sm p-2 rounded-md hover:bg-gray-50 dark:hover:bg-gray-700">
+                    <span>{{item.trip.tripName}}</span>
+                    <span class="font-semibold text-green-600 dark:text-green-400">${{item.profit.toLocaleString()}}</span>
+                  </li>
+                } @empty { <p class="report-empty">داده‌ای برای نمایش وجود ندارد.</p> }
+              </ul>
+            </div>
+            <div class="report-card">
+              <h3 class="report-title">عملکرد فروش پرسنل</h3>
+               <ul class="space-y-2">
+                @for(item of data.salesByEmployee; track item.name){
+                  <li class="flex justify-between items-center text-sm p-2 rounded-md hover:bg-gray-50 dark:hover:bg-gray-700">
+                    <span>{{item.name}}</span>
+                    <div class="flex items-center gap-4">
+                        <span class="text-xs text-gray-500">{{item.count}} تور</span>
+                        <span class="font-semibold text-primary dark:text-blue-400 w-24 text-left">${{item.revenue.toLocaleString()}}</span>
+                    </div>
+                  </li>
+                } @empty { <p class="report-empty">داده‌ای برای نمایش وجود ندارد.</p> }
+              </ul>
+            </div>
+          </div>
+        </div>
+      }
+      @case ('customers') {
+        @let data = customerReportData();
+        <div class="space-y-6">
+          <div class="grid grid-cols-2 lg:grid-cols-3 gap-4">
+             <div class="kpi-card"><p class="kpi-title">تعداد کل مسافران</p><p class="kpi-value">{{ data.totalCustomers }}</p></div>
+             <div class="kpi-card"><p class="kpi-title">مسافران جدید (امسال)</p><p class="kpi-value">{{ data.newCustomersThisYear }}</p></div>
+             <div class="kpi-card"><p class="kpi-title">نرخ بازگشت مشتری</p><p class="kpi-value">%{{ data.repeatCustomerRate.toFixed(1) }}</p></div>
+          </div>
+           <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="report-card">
+              <h3 class="report-title">۵ مشتری برتر (ارزش کل)</h3>
+               <ul class="space-y-2">
+                @for(item of data.topCustomersByLTV; track item.name){
+                  <li class="flex justify-between items-center text-sm p-2 rounded-md hover:bg-gray-50 dark:hover:bg-gray-700">
+                    <span>{{item.name}}</span>
+                    <span class="font-semibold text-primary dark:text-blue-400">${{item.ltv.toLocaleString()}}</span>
+                  </li>
+                } @empty { <p class="report-empty">داده‌ای برای نمایش وجود ندارد.</p> }
+              </ul>
+            </div>
+            <div class="report-card">
+              <h3 class="report-title">کانال‌های جذب مشتری</h3>
+              <ul class="space-y-3">
+                @for(item of data.acquisitionBySource; track item.name){
+                 <li class="space-y-1">
+                    <div class="flex justify-between text-sm"><span class="font-medium">{{item.name}}</span> <span>{{item.count}}</span></div>
+                    <div class="bar-chart-track"><div class="bar-chart-bar" [style.width.%]="item.count/data.totalCustomers * 100"></div></div>
+                  </li>
+                } @empty { <p class="report-empty">داده‌ای برای نمایش وجود ندارد.</p> }
+              </ul>
+            </div>
+          </div>
+        </div>
+      }
+      @case ('leads') {
+        @let data = leadsReportData();
+        <div class="space-y-6">
+           <div class="grid grid-cols-2 lg:grid-cols-3 gap-4">
+             <div class="kpi-card"><p class="kpi-title">تعداد کل سرنخ‌ها</p><p class="kpi-value">{{ data.totalLeads }}</p></div>
+             <div class="kpi-card"><p class="kpi-title">نرخ تبدیل</p><p class="kpi-value">%{{ data.conversionRate.toFixed(1) }}</p></div>
+             <div class="kpi-card"><p class="kpi-title">میانگین زمان تبدیل</p><p class="kpi-value">۴ روز</p></div>
+           </div>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+               <div class="report-card">
+                  <h3 class="report-title">قیف فروش سرنخ</h3>
+                   <div class="space-y-3">
+                     @for(stage of data.leadFunnel; track stage.name; let i = $index) {
+                       @let conversion = (i > 0 && data.leadFunnel[i-1].count > 0) ? (stage.count / data.leadFunnel[i-1].count * 100) : 100;
+                       <div class="funnel-stage">
+                         <div class="flex justify-between items-center">
+                           <span class="font-semibold">{{stage.name}}</span>
+                           <span class="font-bold text-lg">{{stage.count}}</span>
+                         </div>
+                         <div class="bar-chart-track mt-1"><div class="bar-chart-bar" [style.width.%]="stage.count/data.totalLeads * 100"></div></div>
+                         @if(i > 0) {
+                           <div class="text-xs text-gray-400 text-left mt-1">نرخ تبدیل از مرحله قبل: %{{conversion.toFixed(1)}}</div>
+                         }
+                       </div>
+                     }
+                   </div>
+               </div>
+               <div class="report-card">
+                 <h3 class="report-title">عملکرد منابع سرنخ</h3>
+                 <ul class="space-y-2">
+                    @for(source of data.leadsBySource; track source.name) {
+                       <li class="p-2 rounded-md hover:bg-gray-50 dark:hover:bg-gray-700">
+                           <div class="flex justify-between text-sm">
+                              <span class="font-medium">{{source.name}}</span>
+                              <span>{{source.count}} سرنخ</span>
+                           </div>
+                           <div class="flex justify-between text-xs mt-1 text-gray-500">
+                              <span>تبدیل شده: {{source.converted}}</span>
+                              <span>نرخ تبدیل: %{{ source.count > 0 ? (source.converted / source.count * 100).toFixed(1) : 0 }}</span>
+                           </div>
+                       </li>
+                    }
+                 </ul>
+               </div>
+            </div>
+        </div>
+      }
+      @case ('feedback') {
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
+            <div class="lg:col-span-2 report-card space-y-4">
+              <h2 class="report-title">میانگین امتیازات (تحلیل کمی)</h2>
+              @if(feedbackAnalysis().length > 0) {
+                <div class="space-y-4">
+                    @for(item of feedbackAnalysis(); track item.questionId) {
+                        <div class="space-y-2">
+                            <div class="flex justify-between items-baseline">
+                                <h3 class="font-semibold">{{item.questionText}}</h3>
+                                <span class="text-sm text-gray-500">{{item.responseCount}} پاسخ</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <div class="bar-chart-track"><div class="bar-chart-bar" [style.width.%]="item.averageRating / 5 * 100"></div></div>
+                                <span class="w-10 text-right font-bold text-primary dark:text-blue-400">{{item.averageRating.toFixed(2)}}</span>
+                            </div>
+                        </div>
+                    }
+                </div>
+              } @else { <p class="report-empty">هنوز بازخورد امتیازدهی برای تحلیل وجود ندارد.</p> }
+            </div>
+
+            <div class="report-card space-y-4">
+               <h2 class="report-title">آخرین نظرات (تحلیل کیفی)</h2>
+               @if(recentTextFeedback().length > 0) {
+                <div class="space-y-4 max-h-[600px] overflow-y-auto pr-2">
+                    @for(item of recentTextFeedback(); track $index) {
+                        <div class="p-4 bg-gray-50 dark:bg-gray-700/50 rounded-lg">
+                            <p class="font-semibold text-sm">{{item.questionText}}</p>
+                            <p class="text-gray-700 dark:text-gray-300 mt-2 italic">"{{item.answer}}"</p>
+                            <div class="text-xs text-gray-400 dark:text-gray-500 mt-3 pt-2 border-t dark:border-gray-600 flex justify-between">
+                               <span>{{item.customerName}}</span><span>{{item.submittedDate}}</span>
+                            </div>
+                        </div>
+                    }
+                </div>
+               } @else { <p class="report-empty">هنوز بازخورد متنی ثبت نشده است.</p> }
+            </div>
+          </div>
+      }
+    }
+  </div>
+
+</div>

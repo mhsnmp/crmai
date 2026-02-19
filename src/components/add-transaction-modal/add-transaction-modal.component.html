@@ -1,0 +1,49 @@
+
+<div class="fixed inset-0 bg-black bg-opacity-60 z-50 flex items-center justify-center animate-fade-in" (click)="closeModal()">
+  <div (click)="$event.stopPropagation()" class="bg-white dark:bg-gray-800 rounded-xl shadow-2xl w-full max-w-lg mx-4 my-8 transform animate-scale-in overflow-hidden">
+    <div class="p-6 border-b border-gray-200 dark:border-gray-700 flex justify-between items-center">
+      <h2 class="text-xl font-bold text-gray-900 dark:text-white">افزودن تراکنش جدید</h2>
+      <button (click)="closeModal()" class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 transition">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+      </button>
+    </div>
+
+    <form [formGroup]="transactionForm" (ngSubmit)="onSubmit()" class="p-6 space-y-4">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label for="type" class="block mb-2 text-sm font-medium">نوع تراکنش <span class="text-red-500">*</span></label>
+          <select id="type" formControlName="type" class="form-input">
+            <option value="Withdrawal">برداشت (هزینه)</option>
+            <option value="Deposit">واریز (درآمد)</option>
+          </select>
+        </div>
+        <div>
+          <label for="date" class="block mb-2 text-sm font-medium">تاریخ <span class="text-red-500">*</span></label>
+          <input type="date" id="date" formControlName="date" class="form-input">
+        </div>
+      </div>
+      <div>
+        <label for="amount" class="block mb-2 text-sm font-medium">مبلغ (ریال) <span class="text-red-500">*</span></label>
+        <input type="number" id="amount" formControlName="amount" class="form-input">
+      </div>
+      <div>
+        <label for="category" class="block mb-2 text-sm font-medium">دسته‌بندی <span class="text-red-500">*</span></label>
+        <select id="category" formControlName="category" class="form-input">
+           <option value="" disabled>انتخاب کنید...</option>
+           @for(cat of categories(); track cat) {
+             <option [value]="cat">{{cat}}</option>
+           }
+        </select>
+      </div>
+      <div>
+        <label for="description" class="block mb-2 text-sm font-medium">شرح <span class="text-red-500">*</span></label>
+        <textarea id="description" formControlName="description" rows="3" class="form-input"></textarea>
+      </div>
+
+      <div class="pt-4 flex justify-end gap-3 border-t dark:border-gray-700">
+        <button type="button" (click)="closeModal()" class="px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-100 dark:bg-gray-800 dark:text-gray-300 dark:border-gray-600 dark:hover:bg-gray-700">انصراف</button>
+        <button type="submit" [disabled]="transactionForm.invalid" class="px-4 py-2 text-sm font-medium text-white bg-primary rounded-lg hover:bg-primary-hover disabled:opacity-50">ذخیره تراکنش</button>
+      </div>
+    </form>
+  </div>
+</div>

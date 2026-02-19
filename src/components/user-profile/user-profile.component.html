@@ -1,0 +1,67 @@
+
+<div class="p-4 sm:p-6 md:p-8">
+  <div class="max-w-2xl mx-auto">
+    <!-- Header -->
+    <header class="mb-8">
+      <h1 class="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white">پروفایل من</h1>
+      <p class="text-gray-500 dark:text-gray-400 mt-1">اطلاعات و تصویر پروفایل خود را مدیریت کنید.</p>
+    </header>
+
+    <form [formGroup]="profileForm" (ngSubmit)="saveProfile()" class="bg-white dark:bg-gray-800 p-6 sm:p-8 rounded-xl shadow-md space-y-6">
+      <!-- Avatar Section -->
+      <div class="flex flex-col items-center sm:flex-row sm:items-start gap-6">
+        <div class="relative w-24 h-24">
+          <img [src]="avatarPreview() || currentUser().avatar" alt="User Avatar" class="w-24 h-24 rounded-full object-cover ring-4 ring-white dark:ring-gray-700">
+          <button type="button" (click)="triggerFileUpload(fileInput)" class="absolute bottom-0 right-0 bg-primary text-white p-1.5 rounded-full hover:bg-primary-hover transition-transform duration-150 ease-in-out transform hover:scale-110 shadow-md">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+              <path d="M17.414 2.586a2 2 0 00-2.828 0L7 10.172V13h2.828l7.586-7.586a2 2 0 000-2.828z" /><path fill-rule="evenodd" d="M2 6a2 2 0 012-2h4a1 1 0 010 2H4v10h10v-4a1 1 0 112 0v4a2 2 0 01-2 2H4a2 2 0 01-2-2V6z" clip-rule="evenodd" />
+            </svg>
+          </button>
+          <input type="file" #fileInput (change)="onFileSelected($event)" accept="image/*" class="hidden">
+        </div>
+        <div class="text-center sm:text-right">
+          <h2 class="text-xl font-bold text-gray-800 dark:text-gray-200">{{ currentUser().name }}</h2>
+          <p class="text-gray-500 dark:text-gray-400">{{ currentUser().role === 'Manager' ? 'مدیر' : 'کارمند' }}</p>
+        </div>
+      </div>
+
+      <!-- Form Fields -->
+      <div class="border-t dark:border-gray-700 pt-6 space-y-4">
+        <div>
+          <label for="name" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">نام و نام خانوادگی</label>
+          <input type="text" id="name" formControlName="name" class="bg-gray-200 border border-gray-300 text-gray-500 text-sm rounded-lg block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:text-gray-400 cursor-not-allowed">
+        </div>
+
+        <div>
+          <label for="title" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">عنوان شغلی <span class="text-red-500">*</span></label>
+          <input type="text" id="title" formControlName="title" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:border-primary block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white ring-primary-focus">
+        </div>
+        
+        <div>
+          <label for="phone" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">شماره تماس <span class="text-red-500">*</span></label>
+          <input type="tel" id="phone" formControlName="phone" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:border-primary block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white ring-primary-focus">
+        </div>
+      </div>
+      
+      <!-- Actions -->
+      <div class="pt-6 border-t dark:border-gray-700 flex justify-end">
+        <button 
+          type="submit"
+          [disabled]="profileForm.invalid || saveStatus() === 'saving'"
+          class="bg-primary text-white px-6 py-2 rounded-lg shadow hover:bg-primary-hover transition duration-200 flex items-center gap-2 justify-center w-full sm:w-auto"
+          [class.bg-green-500]="saveStatus() === 'saved'"
+          [class.hover:bg-green-600]="saveStatus() === 'saved'">
+           @if (saveStatus() === 'idle') {
+              <span>ذخیره تغییرات</span>
+           } @else if (saveStatus() === 'saving') {
+              <svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
+              <span>در حال ذخیره...</span>
+           } @else if (saveStatus() === 'saved') {
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" /></svg>
+              <span>ذخیره شد!</span>
+           }
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

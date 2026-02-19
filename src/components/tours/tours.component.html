@@ -1,0 +1,140 @@
+
+<div class="p-4 sm:p-6 md:p-8 space-y-8">
+  <!-- Header -->
+  <header>
+    <h1 class="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white">کتابخانه تورها (Tour Library)</h1>
+    <p class="text-gray-500 dark:text-gray-400 mt-1">اجزای سازنده تورهای خود مانند پروازها، هتل‌ها و خدمات را در اینجا مدیریت کنید.</p>
+  </header>
+
+  <!-- Flights Section -->
+  <section class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-md">
+    <div class="flex flex-col sm:flex-row justify-between sm:items-center gap-4 mb-4">
+      <h2 class="text-xl font-bold text-gray-800 dark:text-gray-200">پروازها</h2>
+      <button (click)="openAddModal('Flight')" class="bg-primary text-white px-4 py-2 rounded-lg shadow hover:bg-primary-hover transition duration-200 flex items-center gap-2 justify-center sm:w-auto w-full">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-11a1 1 0 10-2 0v2H7a1 1 0 100 2h2v2a1 1 0 102 0v-2h2a1 1 0 100-2h-2V7z" clip-rule="evenodd" /></svg>
+        <span>افزودن پرواز جدید</span>
+      </button>
+    </div>
+    <div class="overflow-x-auto">
+      <table class="w-full text-sm text-right">
+        <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400">
+          <tr>
+            <th class="px-4 py-3">نام / شماره پرواز</th>
+            <th class="px-4 py-3">تامین‌کننده</th>
+            <th class="px-4 py-3">هزینه</th>
+            <th class="px-4 py-3">توضیحات</th>
+            <th class="px-4 py-3"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for(flight of flights(); track flight.id) {
+            <tr class="border-b dark:border-gray-700">
+              <td class="px-4 py-4 font-medium">{{flight.name}}</td>
+              <td class="px-4 py-4">{{flight.supplier}}</td>
+              <td class="px-4 py-4 font-mono">{{flight.cost.toLocaleString()}} {{flight.currency}}</td>
+              <td class="px-4 py-4 text-gray-600 dark:text-gray-300">{{flight.description}}</td>
+              <td class="px-4 py-4 text-center">
+                <button (click)="removeComponent(flight.id)" class="text-red-500 hover:text-red-700">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd" /></svg>
+                </button>
+              </td>
+            </tr>
+          } @empty {
+            <tr><td colspan="5" class="text-center py-6 text-gray-500">هیچ پروازی ثبت نشده است.</td></tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Hotels Section -->
+  <section class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-md">
+    <div class="flex flex-col sm:flex-row justify-between sm:items-center gap-4 mb-4">
+      <h2 class="text-xl font-bold text-gray-800 dark:text-gray-200">هتل‌ها</h2>
+      <button (click)="openAddModal('Hotel')" class="bg-primary text-white px-4 py-2 rounded-lg shadow hover:bg-primary-hover transition duration-200 flex items-center gap-2 justify-center sm:w-auto w-full">
+         <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-11a1 1 0 10-2 0v2H7a1 1 0 100 2h2v2a1 1 0 102 0v-2h2a1 1 0 100-2h-2V7z" clip-rule="evenodd" /></svg>
+        <span>افزودن هتل جدید</span>
+      </button>
+    </div>
+     <div class="overflow-x-auto">
+      <table class="w-full text-sm text-right">
+        <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400">
+          <tr>
+            <th class="px-4 py-3">نام هتل</th>
+            <th class="px-4 py-3">تامین‌کننده</th>
+            <th class="px-4 py-3">هزینه (شروع از)</th>
+            <th class="px-4 py-3">توضیحات</th>
+            <th class="px-4 py-3"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for(hotel of hotels(); track hotel.id) {
+            <tr class="border-b dark:border-gray-700">
+              <td class="px-4 py-4 font-medium">{{hotel.name}}</td>
+              <td class="px-4 py-4">{{hotel.supplier}}</td>
+              <td class="px-4 py-4 font-mono">{{hotel.cost.toLocaleString()}} {{hotel.currency}}</td>
+              <td class="px-4 py-4 text-gray-600 dark:text-gray-300">{{hotel.description}}</td>
+              <td class="px-4 py-4 text-center">
+                <button (click)="removeComponent(hotel.id)" class="text-red-500 hover:text-red-700">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd" /></svg>
+                </button>
+              </td>
+            </tr>
+          } @empty {
+            <tr><td colspan="5" class="text-center py-6 text-gray-500">هیچ هتلی ثبت نشده است.</td></tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-md">
+    <div class="flex flex-col sm:flex-row justify-between sm:items-center gap-4 mb-4">
+      <h2 class="text-xl font-bold text-gray-800 dark:text-gray-200">خدمات</h2>
+      <button (click)="openAddModal('Service')" class="bg-primary text-white px-4 py-2 rounded-lg shadow hover:bg-primary-hover transition duration-200 flex items-center gap-2 justify-center sm:w-auto w-full">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-11a1 1 0 10-2 0v2H7a1 1 0 100 2h2v2a1 1 0 102 0v-2h2a1 1 0 100-2h-2V7z" clip-rule="evenodd" /></svg>
+        <span>افزودن خدمت جدید</span>
+      </button>
+    </div>
+     <div class="overflow-x-auto">
+      <table class="w-full text-sm text-right">
+        <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400">
+          <tr>
+            <th class="px-4 py-3">نام خدمت</th>
+            <th class="px-4 py-3">تامین‌کننده</th>
+            <th class="px-4 py-3">هزینه</th>
+            <th class="px-4 py-3">توضیحات</th>
+            <th class="px-4 py-3"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for(service of services(); track service.id) {
+            <tr class="border-b dark:border-gray-700">
+              <td class="px-4 py-4 font-medium">{{service.name}}</td>
+              <td class="px-4 py-4">{{service.supplier}}</td>
+              <td class="px-4 py-4 font-mono">{{service.cost.toLocaleString()}} {{service.currency}}</td>
+              <td class="px-4 py-4 text-gray-600 dark:text-gray-300">{{service.description}}</td>
+              <td class="px-4 py-4 text-center">
+                <button (click)="removeComponent(service.id)" class="text-red-500 hover:text-red-700">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd" /></svg>
+                </button>
+              </td>
+            </tr>
+          } @empty {
+            <tr><td colspan="5" class="text-center py-6 text-gray-500">هیچ خدمتی ثبت نشده است.</td></tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</div>
+
+@if (isAddModalOpen()) {
+  <app-add-tour-component-modal 
+    [componentType]="modalComponentType()"
+    (close)="closeAddModal()" 
+    (componentAdded)="handleComponentAdded($event)"
+  />
+}

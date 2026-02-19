@@ -1,0 +1,100 @@
+
+<div class="p-4 sm:p-6 md:p-8 space-y-6 h-full flex flex-col">
+  <!-- Header -->
+  <header class="flex-shrink-0 flex flex-col sm:flex-row justify-between sm:items-center gap-4">
+    <div>
+      <h1 class="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white">مدیریت سرنخ‌ها (قیف فروش)</h1>
+      <p class="text-gray-500 dark:text-gray-400 mt-1">سرنخ‌ها را در مراحل مختلف فروش مدیریت کنید.</p>
+    </div>
+    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 w-full sm:w-auto">
+        <!-- Sorting Controls -->
+        <div class="flex items-center justify-between sm:justify-start gap-2 bg-gray-100 dark:bg-gray-800 p-2 rounded-lg">
+            <span class="text-sm font-medium text-gray-600 dark:text-gray-300">مرتب‌سازی:</span>
+            <div class="flex rounded-lg bg-gray-200 dark:bg-gray-700 p-1">
+                <button 
+                    (click)="setSortBy('lastContacted')"
+                    [class]="sortBy() === 'lastContacted' ? 'bg-white dark:bg-gray-600 text-primary dark:text-blue-300 shadow' : 'text-gray-600 dark:text-gray-300 hover:bg-gray-300 dark:hover:bg-gray-600'"
+                    class="px-3 py-1 text-sm font-semibold rounded-md transition-colors">
+                    تاریخ
+                </button>
+                <button 
+                    (click)="setSortBy('score')"
+                    [class]="sortBy() === 'score' ? 'bg-white dark:bg-gray-600 text-primary dark:text-blue-300 shadow' : 'text-gray-600 dark:text-gray-300 hover:bg-gray-300 dark:hover:bg-gray-600'"
+                    class="px-3 py-1 text-sm font-semibold rounded-md transition-colors">
+                    امتیاز
+                </button>
+            </div>
+        </div>
+        <button (click)="isAddModalOpen.set(true)" class="bg-primary text-white px-4 py-2 rounded-lg shadow hover:bg-primary-hover transition duration-200 flex items-center gap-2 justify-center">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-11a1 1 0 10-2 0v2H7a1 1 0 100 2h2v2a1 1 0 102 0v-2h2a1 1 0 100-2h-2V7z" clip-rule="evenodd" /></svg>
+            <span>افزودن سرنخ</span>
+        </button>
+    </div>
+  </header>
+  
+  <!-- Kanban Board -->
+  <div class="flex-grow grid gap-4 overflow-x-auto pb-4" [style.grid-template-columns]="'repeat(' + kanbanStatuses().length + ', minmax(280px, 1fr))'">
+    @for(status of kanbanStatuses(); track status.id; let i = $index) {
+      @let leadsInStatus = getLeadsForStatus(status);
+      <div 
+        class="bg-gray-50 dark:bg-gray-800/50 rounded-xl p-4 flex flex-col transition-colors duration-200"
+        (dragover)="onDragOver($event, status.name)"
+        (dragleave)="onDragLeave($event)"
+        (drop)="onDrop($event, status)"
+        [class.drag-over]="dragOverStatusName() === status.name"
+      >
+        <h2 class="font-bold text-gray-800 dark:text-gray-200 mb-4 border-b-2 pb-2" [class]="getBorderColorClass(status.color)">{{ status.name }} ({{ leadsInStatus.length }})</h2>
+        <div class="space-y-4 overflow-y-auto flex-grow">
+          @for(lead of leadsInStatus; track lead.id) {
+            <div 
+              class="bg-white dark:bg-gray-800 p-4 rounded-lg shadow-md border-r-4 transition-opacity" 
+              [class]="getBorderColorClass(status.color)" 
+              [class.opacity-70]="status.isTerminal"
+              [class.opacity-40]="draggedLeadId() === lead.id"
+              [draggable]="!status.isTerminal"
+              (dragstart)="onDragStart($event, lead.id)"
+              (dragend)="onDragEnd()"
+            >
+              <div class="flex justify-between items-start">
+                <div class="flex items-center gap-2">
+                    <p class="font-bold text-gray-900 dark:text-white">{{lead.customerName}}</p>
+                    @if(lead.customerId) {
+                        <svg title="مشتری موجود" xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-green-500" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                        </svg>
+                    }
+                </div>
+                <span [class]="'px-2 py-0.5 rounded-full text-xs font-semibold ' + getLeadScoreClass(lead.score)">{{lead.score}}</span>
+              </div>
+              <p class="text-sm text-gray-600 dark:text-gray-300 mt-1">{{lead.destinationInterest}}</p>
+              <p class="text-xs text-gray-400 dark:text-gray-500 mt-2">آخرین تماس: {{lead.lastContacted}}</p>
+              <p class="text-xs text-gray-400 dark:text-gray-500 mt-1">منبع: {{lead.source}}</p>
+
+              @if(!status.isTerminal) {
+                <div class="mt-4 pt-3 border-t dark:border-gray-700 flex gap-2 text-xs">
+                  @if (status.name === 'Qualified') {
+                     <button (click)="convertLead(lead)" class="px-3 py-1 bg-green-500 text-white rounded-md hover:bg-green-600">تبدیل به مشتری</button>
+                  } @else {
+                      @if(getNextStatus(status); as next) {
+                         <button (click)="changeLeadStatus(lead.id, next.name)" class="px-3 py-1 bg-primary text-white rounded-md hover:bg-primary-hover">{{ settingsService.statusActionMap[status.name] || 'مرحله بعد' }}</button>
+                      }
+                      <button (click)="changeLeadStatus(lead.id, 'Lost')" class="px-3 py-1 bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-200 rounded-md hover:bg-gray-300">از دست رفت</button>
+                  }
+                </div>
+              } @else {
+                 <p class="text-xs text-gray-400 dark:text-gray-500 mt-4 pt-3 border-t dark:border-gray-700">تکمیل شده در: {{lead.lastContacted}}</p>
+              }
+            </div>
+          }
+        </div>
+      </div>
+    }
+  </div>
+</div>
+
+@if(isAddModalOpen()) {
+  <app-add-lead-modal
+    (close)="isAddModalOpen.set(false)"
+    (leadAdded)="handleLeadAdded($event)"
+  />
+}

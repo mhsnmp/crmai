@@ -1,0 +1,70 @@
+
+<div class="fixed inset-0 bg-black bg-opacity-60 z-40 flex items-center justify-center animate-fade-in" (click)="closeModal()">
+  <div (click)="$event.stopPropagation()" class="bg-white dark:bg-gray-800 rounded-xl shadow-2xl w-full max-w-3xl mx-4 my-8 transform animate-scale-in flex flex-col h-[90vh]">
+    <!-- Modal Header -->
+    <div class="p-6 border-b border-gray-200 dark:border-gray-700 flex-shrink-0 print:hidden">
+      <div class="flex flex-col sm:flex-row justify-between sm:items-center gap-4">
+        <div>
+          <h2 class="text-xl font-bold text-gray-900 dark:text-white">پیش‌نمایش قرارداد</h2>
+          <p class="text-sm text-gray-500 dark:text-gray-400">قرارداد برای: {{ trip().tripName }}</p>
+        </div>
+        <div class="w-full sm:w-64">
+           <label for="template" class="block mb-1 text-xs font-medium text-gray-700 dark:text-gray-300">انتخاب قالب قرارداد</label>
+           <select id="template" [(ngModel)]="selectedTemplateId" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:border-primary block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:text-white">
+                @for(template of templates(); track template.id) {
+                    <option [value]="template.id">{{template.name}}</option>
+                }
+           </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Missing Fields Form -->
+    @if(missingFields().length > 0) {
+      <div class="p-6 border-b border-gray-200 dark:border-gray-700 flex-shrink-0 print:hidden">
+        <h3 class="font-bold text-lg text-yellow-700 dark:text-yellow-300 mb-3">تکمیل اطلاعات قرارداد</h3>
+        <form [formGroup]="missingFieldsForm" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          @for(field of missingFields(); track field.id) {
+            <div>
+              <label [for]="field.key" class="block mb-1 text-sm font-medium text-gray-700 dark:text-gray-300">
+                {{field.label}}
+                @if(field.required) { <span class="text-red-500">*</span> }
+              </label>
+              @switch(field.type) {
+                @case('number') {
+                  <input type="number" [id]="field.key" [formControlName]="field.key" class="bg-white border border-gray-300 text-gray-900 text-sm rounded-lg focus:border-primary block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:text-white ring-primary-focus">
+                }
+                @case('date') {
+                   <input type="date" [id]="field.key" [formControlName]="field.key" class="bg-white border border-gray-300 text-gray-900 text-sm rounded-lg focus:border-primary block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:text-white ring-primary-focus">
+                }
+                @default {
+                   <input type="text" [id]="field.key" [formControlName]="field.key" class="bg-white border border-gray-300 text-gray-900 text-sm rounded-lg focus:border-primary block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:text-white ring-primary-focus">
+                }
+              }
+            </div>
+          }
+        </form>
+      </div>
+    }
+
+    <!-- Contract Content -->
+    <div id="printable-contract" class="p-8 flex-grow overflow-y-auto">
+        <div class="prose prose-sm max-w-none dark:prose-invert font-[Vazirmatn]" [innerHTML]="generatedContract()">
+        </div>
+    </div>
+
+    <!-- Modal Footer -->
+    <div class="p-6 border-t border-gray-200 dark:border-gray-700 flex-shrink-0 flex justify-end gap-3 print:hidden">
+       <button (click)="closeModal()" class="px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-100 dark:bg-gray-800 dark:text-gray-300 dark:border-gray-600 dark:hover:bg-gray-700">
+        بستن
+      </button>
+      <button 
+        (click)="downloadPdf()" 
+        [disabled]="missingFieldsForm.invalid"
+        class="flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-primary rounded-lg hover:bg-primary-hover disabled:opacity-50 disabled:cursor-not-allowed">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm3.293-7.707a1 1 0 011.414 0L9 10.586V3a1 1 0 112 0v7.586l1.293-1.293a1 1 0 111.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 010-1.414z" clip-rule="evenodd" /></svg>
+        <span>دانلود PDF</span>
+      </button>
+    </div>
+  </div>
+</div>
