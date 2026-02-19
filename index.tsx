@@ -5,22 +5,22 @@ import { provideHttpClient } from '@angular/common/http';
 import { provideZonelessChangeDetection } from '@angular/core';
 import { provideRouter, withHashLocation } from '@angular/router';
 
-import { AppComponent } from './src/app.component';
-import { DashboardComponent } from './src/components/dashboard/dashboard.component';
-import { CustomersComponent } from './src/components/customers/customers.component';
-import { CustomerProfileComponent } from './src/components/customer-profile/customer-profile.component';
-import { TripsComponent } from './src/components/trips/trips.component';
-import { LeadsComponent } from './src/components/leads/leads.component';
-import { ReportsComponent } from './src/components/reports/reports.component';
-import { LeadSettingsComponent } from './src/components/settings/lead-settings.component';
-import { CustomerSettingsComponent } from './src/components/settings/customer-settings.component';
-import { CrmSettingsComponent } from './src/components/settings/crm-settings.component';
-import { FeedbackSettingsComponent } from './src/components/settings/feedback-settings.component';
-import { ContractSettingsComponent } from './src/components/settings/contract-settings.component';
-import { ReferralsComponent } from './src/components/referrals/referrals.component';
-import { UserProfileComponent } from './src/components/user-profile/user-profile.component';
-import { PersonnelComponent } from './src/components/personnel/personnel.component';
-import { AccountingComponent } from './src/components/accounting/accounting.component';
+import { AppComponent } from './src/app/app.component';
+import { DashboardComponent } from './src/app/features/dashboard/dashboard.component';
+import { CustomersComponent } from './src/app/features/customers/customers.component';
+import { CustomerProfileComponent } from './src/app/features/customer-profile/customer-profile.component';
+import { TripsComponent } from './src/app/features/trips/trips.component';
+import { LeadsComponent } from './src/app/features/leads/leads.component';
+import { ReportsComponent } from './src/app/features/reports/reports.component';
+import { LeadSettingsComponent } from './src/app/features/settings/lead-settings.component';
+import { CustomerSettingsComponent } from './src/app/features/settings/customer-settings.component';
+import { CrmSettingsComponent } from './src/app/features/settings/crm-settings.component';
+import { FeedbackSettingsComponent } from './src/app/features/settings/feedback-settings.component';
+import { ContractSettingsComponent } from './src/app/features/settings/contract-settings.component';
+import { ReferralsComponent } from './src/app/features/referrals/referrals.component';
+import { UserProfileComponent } from './src/app/features/user-profile/user-profile.component';
+import { PersonnelComponent } from './src/app/features/personnel/personnel.component';
+import { AccountingComponent } from './src/app/features/accounting/accounting.component';
 
 bootstrapApplication(AppComponent, {
   providers: [

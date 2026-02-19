@@ -1,0 +1,50 @@
+
+<div class="fixed inset-0 bg-black bg-opacity-60 z-40 flex items-center justify-center animate-fade-in" (click)="closeModal()">
+  <div (click)="$event.stopPropagation()" class="bg-white dark:bg-gray-800 rounded-xl shadow-2xl w-full max-w-lg mx-4 my-8 transform animate-scale-in overflow-hidden">
+    <!-- Modal Header -->
+    <div class="p-6 border-b border-gray-200 dark:border-gray-700 flex justify-between items-center">
+      <h2 class="text-xl font-bold text-gray-900 dark:text-white">{{ tripToEdit() ? 'ویرایش پرونده سفر' : 'افزودن تور جدید' }}</h2>
+      <button (click)="closeModal()" class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 transition">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+      </button>
+    </div>
+
+    <!-- Form -->
+    <form [formGroup]="tripForm" (ngSubmit)="onSubmit()" class="p-6 space-y-4">
+        <!-- Trip Name -->
+        <div>
+            <label for="tripName" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">نام سفر/تور <span class="text-red-500">*</span></label>
+            <input type="text" id="tripName" formControlName="tripName" placeholder="مثال: تور تابستانی آنتالیا" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:border-primary block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white ring-primary-focus" required>
+        </div>
+        
+        <!-- Destination -->
+        <div>
+            <label for="destination" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">مقصد <span class="text-red-500">*</span></label>
+            <input type="text" id="destination" formControlName="destination" placeholder="مثال: آنتالیا، ترکیه" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:border-primary block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white ring-primary-focus" required>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- Start Date -->
+            <div>
+                <label for="startDate" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">تاریخ شروع <span class="text-red-500">*</span></label>
+                <input type="date" id="startDate" formControlName="startDate" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:border-primary block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white ring-primary-focus" required>
+            </div>
+            <!-- End Date -->
+            <div>
+                <label for="endDate" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">تاریخ پایان <span class="text-red-500">*</span></label>
+                <input type="date" id="endDate" formControlName="endDate" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:border-primary block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white ring-primary-focus" required>
+            </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="pt-4 flex justify-end gap-3">
+          <button type="button" (click)="closeModal()" class="px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-100 dark:bg-gray-800 dark:text-gray-300 dark:border-gray-600 dark:hover:bg-gray-700">
+            انصراف
+          </button>
+          <button type="submit" [disabled]="tripForm.invalid" class="px-4 py-2 text-sm font-medium text-white bg-primary rounded-lg hover:bg-primary-hover disabled:opacity-50 disabled:cursor-not-allowed">
+            {{ tripToEdit() ? 'بروزرسانی پرونده' : 'ایجاد پرونده سفر' }}
+          </button>
+        </div>
+    </form>
+  </div>
+</div>
